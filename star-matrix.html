@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Starlight Wave — Loading Screen</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      color: #fff;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .loader-overlay {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 28px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(4px);
+      z-index: 5;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+    .loader-track {
+      width: min(260px, 64vw);
+      height: 2px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .loader-fill {
+      width: 0%;
+      height: 100%;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+      transition: width 0.08s linear;
+    }
+    .loader-text {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .hint-pill {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.55);
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 5px 10px;
+      border-radius: 999px;
+      z-index: 10;
+      transition: opacity 0.35s ease;
+    }
+    .hint-pill.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hud {
+      position: fixed;
+      left: 24px;
+      right: 24px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(10, 10, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      z-index: 10;
+    }
+    .hud.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+    .hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .scene-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+    .scene-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 10px #fff;
+    }
+    .scene-name {
+      font-weight: 600;
+      color: #fff;
+    }
+    .time-readout {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    button:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+    button.primary {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+      font-weight: 600;
+    }
+    button.primary:hover {
+      background: #e8e8e8;
+    }
+    button.recording {
+      background: #e11d48;
+      border-color: #fb7185;
+      color: #fff;
+    }
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: #fff;
+      cursor: pointer;
+      height: 4px;
+    }
+    .scene-markers {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.55);
+    }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div class="loader-overlay" id="loaderOverlay">
+    <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
+    <div class="loader-text" id="loaderText">LOADING 0%</div>
+  </div>
+  <div class="hint-pill hidden" id="hintPill">Press H to toggle controls • Space to Play/Pause</div>
+
+  <div class="hud hidden" id="hud">
+    <div class="hud-top">
+      <div class="scene-badge">
+        <span class="scene-dot"></span>
+        <span class="scene-name" id="sceneLabel">1. Quantum Horizon</span>
+        <span class="time-readout" id="timeReadout">00.0s / 14.0s</span>
+      </div>
+      <div class="controls">
+        <button id="playPauseBtn" class="primary">Pause</button>
+        <button id="replayBtn">Replay</button>
+        <button id="recordBtn">Record &amp; Download (.webm)</button>
+      </div>
+    </div>
+    <div class="scrubber-row">
+      <input type="range" id="scrubber" min="0" max="14" step="0.02" value="0" />
+    </div>
+    <div class="scene-markers">
+      <span>1. Quantum Horizon</span>
+      <span>2. Harmonic Ribbons</span>
+      <span>3. Magnetic Snap</span>
+      <span>4. Background Ready</span>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="star-data-matrix.js"></script>
+  <script src="star-matrix.js"></script>
+</body>
+</html>

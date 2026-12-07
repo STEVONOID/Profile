@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sarthak Gupta (Stevonoid) — Software & Game Developer portfolio." />
+  <title>Stevonoid — Info</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Doto:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-loading">
+  <!-- Live WebGL Starlight Preloader & Persistent Background -->
+  <div id="starStage" class="star-stage" aria-hidden="true"></div>
+  <canvas id="shootingStarCanvas" class="shooting-star-canvas" aria-hidden="true"></canvas>
+
+  <!-- Centered Preloader Overlay (fades out when stars lock into silhouette) -->
+  <div class="loader-overlay" id="loaderOverlay" role="status" aria-live="polite">
+    <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
+    <span class="loader-text" id="loaderText">LOADING 0%</span>
+  </div>
+
+  <!-- Main Website Shell (reveals smoothly on the left while portrait sits on the right) -->
+  <div class="app-shell" id="appShell">
+    <header class="mobile-header">
+      <a href="#home" class="brand" data-tab-target="home">
+        <span class="brand-dot"></span>
+        <span>Sarthak Gupta</span>
+      </a>
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a href="#home" class="brand" data-tab-target="home">
+          <span class="brand-dot"></span>
+          <span>Sarthak Gupta</span>
+        </a>
+        <p class="brand-role">Software/Game Dev</p>
+      </div>
+
+      <nav class="sidebar-nav" id="siteNav" role="tablist" aria-label="Sections" aria-orientation="vertical">
+        <button type="button" class="tab-btn active" role="tab" id="tab-home" aria-selected="true" aria-controls="panel-home" data-tab="home">
+          <span class="tab-index">00</span>
+          <span>Home</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-about" aria-selected="false" aria-controls="panel-about" data-tab="about">
+          <span class="tab-index">01</span>
+          <span>About</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-skills" aria-selected="false" aria-controls="panel-skills" data-tab="skills">
+          <span class="tab-index">02</span>
+          <span>Skills</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-experience" aria-selected="false" aria-controls="panel-experience" data-tab="experience">
+          <span class="tab-index">03</span>
+          <span>Experience</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-projects" aria-selected="false" aria-controls="panel-projects" data-tab="projects">
+          <span class="tab-index">04</span>
+          <span>Projects</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-contact" aria-selected="false" aria-controls="panel-contact" data-tab="contact">
+          <span class="tab-index">05</span>
+          <span>Contact</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-apps" aria-label="Web Links and Apps">
+        <span class="sidebar-section-label">Apps &amp; Links</span>
+        <div class="sidebar-app-list">
+          <button type="button" class="sidebar-app-link" id="appsMenuBtn" data-context-type="applications" aria-haspopup="menu" aria-expanded="false">
+            <span>Applications</span>
+            <span class="app-badge">▾</span>
+          </button>
+          <button type="button" class="sidebar-app-link" id="websitesMenuBtn" data-context-type="websites" aria-haspopup="menu" aria-expanded="false">
+            <span>Websites</span>
+            <span class="app-badge">▾</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="music-controls" aria-label="Background Music Controls">
+          <button type="button" class="music-toggle-btn" id="musicToggleBtn" aria-pressed="true">Music: On</button>
+          <div class="music-volume-row">
+            <input type="range" id="musicVolumeSlider" min="0" max="1" step="0.01" value="0.18" aria-label="Music volume" />
+            <span class="music-volume-label" id="musicVolumeLabel">18%</span>
+          </div>
+        </div>
+        <button type="button" class="games-btn" id="gamesBtn">Games</button>
+        <div class="footer-meta">
+          <p class="copyright">© <span id="year"></span> Stevonoid</p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="tab-stage">
+      <div class="stage-container">
+        <!-- Home Tab -->
+        <section id="panel-home" class="tab-panel active" role="tabpanel" aria-labelledby="tab-home">
+          <div class="hero-top-row">
+            <div class="status-pill">
+              <span class="pulse-dot"></span>
+              Available for new opportunities
+            </div>
+            <span class="constellation-tag">21,200 STARS</span>
+          </div>
+          <h1>
+            Hi, I’m <span class="starlight-text">Sarthak Gupta</span>.<br />
+            I build thoughts into digitalized products.
+          </h1>
+          <p class="hero-subtitle">
+            The developer who focuses on crafting fast, accessible, and clean experiences for the users.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-tab-target="projects">View Projects</button>
+            <button type="button" class="btn btn-secondary" data-tab-target="contact">Get in Touch</button>
+          </div>
+
+          <dl class="quick-facts-grid" aria-label="Quick Info">
+            <div class="fact-item">
+              <dt>Role</dt>
+              <dd>Software Dev</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Location</dt>
+              <dd>India</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Focus</dt>
+              <dd>Web, Apps &amp; UI Systems</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Languages</dt>
+              <dd>English, Hindi</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- About Tab -->
+        <section id="panel-about" class="tab-panel" role="tabpanel" aria-labelledby="tab-about" hidden>
+          <div class="section-heading">
+            <span class="mono-label">01 / About</span>
+            <h2>A little about me</h2>
+          </div>
+
+          <div class="about-stack">
+            <div class="about-text card">
+              <p>
+                I’m Sarthak Gupta (Stevonoid), a Software &amp; Game Developer who enjoys turning ideas
+                into fast, clean, and practical digital products across web and desktop.
+              </p>
+              <p>
+                Currently working on improving my tech experience and software engineering knowledge.
+                Personal interests: game developing and AI-based applications.
+              </p>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card card">
+                <span class="stat-value">Learner</span>
+                <span class="stat-label">Mindset</span>
+              </div>
+              <div class="stat-card card">
+                <span class="stat-value">4 + 3</span>
+                <span class="stat-label">4 Live · 3 Working</span>
+              </div>
+              <div class="stat-card card">
+                <span class="stat-value">100%</span>
+                <span class="stat-label">Curiosity</span>
+              </div>
+            </div>
+
+            <div class="two-col-grid">
+              <div class="card">
+                <span class="mono-label">Approach</span>
+                <h3>Build for clarity</h3>
+                <p class="muted-copy">
+                  Focused on responsive interfaces, low-overhead architectures, and tools that work smoothly offline or online.
+                </p>
+              </div>
+              <div class="card">
+                <span class="mono-label">Direction</span>
+                <h3>Games &amp; AI Systems</h3>
+                <p class="muted-copy">
+                  Exploring game loops, system-level Windows utilities, and practical AI assistants that solve real everyday problems.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Skills Tab -->
+        <section id="panel-skills" class="tab-panel" role="tabpanel" aria-labelledby="tab-skills" hidden>
+          <div class="section-heading">
+            <span class="mono-label">02 / Skills</span>
+            <h2>Tools &amp; Technologies</h2>
+          </div>
+
+          <div class="skills-stack">
+            <div class="skill-group card">
+              <h3>Frontend</h3>
+              <ul class="tag-list">
+                <li>HTML5 &amp; CSS3</li>
+                <li>JavaScript</li>
+              </ul>
+            </div>
+
+            <div class="skill-group card">
+              <h3>Backend</h3>
+              <ul class="tag-list">
+                <li>Node.js</li>
+                <li>Python</li>
+                <li>REST APIs</li>
+                <li>MySQL</li>
+                <li>SQLite</li>
+              </ul>
+            </div>
+
+            <div class="skill-group card">
+              <h3>Familiar With</h3>
+              <ul class="tag-list">
+                <li>React.js</li>
+                <li>TypeScript</li>
+                <li>PostgreSQL</li>
+                <li>Tkinter</li>
+                <li>Win32 API</li>
+              </ul>
+            </div>
+
+            <div class="skill-group card">
+              <h3>Workflow &amp; Cloud</h3>
+              <ul class="tag-list">
+                <li>Git &amp; GitHub</li>
+                <li>Docker</li>
+                <li>Linux</li>
+                <li>Electron Engine</li>
+                <li>Supabase</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Experience Tab -->
+        <section id="panel-experience" class="tab-panel" role="tabpanel" aria-labelledby="tab-experience" hidden>
+          <div class="section-heading">
+            <span class="mono-label">03 / Experience &amp; Education</span>
+            <h2>Where I’ve worked &amp; studied</h2>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-item card">
+              <div class="timeline-meta">
+                <span class="timeline-date">2026</span>
+                <span class="timeline-badge">Education</span>
+              </div>
+              <h3>B.Tech · CSVTU</h3>
+              <p>
+                Currently working to learn game developing alongside software engineering and modern app architectures.
+              </p>
+            </article>
+
+            <div class="two-col-grid">
+              <article class="timeline-item card">
+                <div class="timeline-meta">
+                  <span class="timeline-date">Ongoing</span>
+                  <span class="timeline-badge">Focus</span>
+                </div>
+                <h3>Game Development</h3>
+                <p>
+                  Practicing game loops, interactive UI systems, and real-time rendering concepts.
+                </p>
+              </article>
+
+              <article class="timeline-item card">
+                <div class="timeline-meta">
+                  <span class="timeline-date">Ongoing</span>
+                  <span class="timeline-badge">Focus</span>
+                </div>
+                <h3>Full-Stack &amp; Desktop Apps</h3>
+                <p>
+                  Shipping Electron, Python Win32, and AI automation projects to strengthen engineering depth.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects Tab -->
+        <section id="panel-projects" class="tab-panel" role="tabpanel" aria-labelledby="tab-projects" hidden>
+          <div class="section-heading">
+            <span class="mono-label">04 / Projects</span>
+            <h2>Selected Work</h2>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card card">
+              <div class="project-top">
+                <span class="mono-label">App</span>
+              </div>
+              <h3>Academic HopeLight</h3>
+              <p>
+                A desktop coding companion built with Electron, React, TypeScript, and Monaco Editor featuring interactive challenges, multi-language code execution, XP tracking, an assistant rail, and Supabase syncing in an offline-capable app.
+              </p>
+              <ul class="tag-list compact">
+                <li>Electron</li>
+                <li>TypeScript</li>
+                <li>React</li>
+                <li>Monaco Editor</li>
+                <li>Supabase</li>
+                <li>Node.js</li>
+              </ul>
+            </article>
+
+            <article class="project-card card">
+              <div class="project-top">
+                <span class="mono-label">Desktop App</span>
+              </div>
+              <h3>Key Press Viewer</h3>
+              <p>
+                A lightweight Windows utility monitoring real-time keyboard activity, held combinations, virtual-key codes, and per-device identification (PS/2 vs. USB) via Windows Raw Input (WM_INPUT), WH_KEYBOARD_LL, and ctypes. Packaged with PyInstaller.
+              </p>
+              <ul class="tag-list compact">
+                <li>Python</li>
+                <li>Tkinter</li>
+                <li>Win32 API</li>
+                <li>ctypes</li>
+                <li>PyInstaller</li>
+              </ul>
+            </article>
+
+            <article class="project-card card">
+              <div class="project-top">
+                <span class="mono-label">Software UI</span>
+              </div>
+              <h3>Steven's Client</h3>
+              <p>
+                Private application that I use to modify and make connections between my systems.
+              </p>
+              <ul class="tag-list compact">
+                <li>Private</li>
+              </ul>
+            </article>
+
+            <article class="project-card card">
+              <div class="project-top">
+                <span class="mono-label">AI Chatbot</span>
+              </div>
+              <h3>Krishi Seva AI</h3>
+              <p>
+                WhatsApp AI chatbot that helps farmers identify crop diseases before it’s too late to take action.
+              </p>
+              <ul class="tag-list compact">
+                <li>WhatsApp Automation</li>
+                <li>Botpress</li>
+                <li>LLM</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- Contact Tab -->
+        <section id="panel-contact" class="tab-panel" role="tabpanel" aria-labelledby="tab-contact" hidden>
+          <div class="section-heading">
+            <span class="mono-label">05 / Contact</span>
+            <h2>Let’s connect</h2>
+          </div>
+
+          <div class="contact-box card">
+            <div class="contact-box-head">
+              <span class="mono-label">Direct Email</span>
+              <span class="contact-status">Open for Collabs</span>
+            </div>
+            <p>
+              Have a question, project idea, or opportunity? Reach out directly by email or connect on any platform below.
+            </p>
+
+            <div class="contact-actions">
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=stevonoid08448@gmail.com"
+                class="btn btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Send an Email
+              </a>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="copyEmailBtn"
+                data-email="stevonoid08448@gmail.com"
+              >
+                Copy Email
+              </button>
+            </div>
+          </div>
+
+          <div class="social-grid" aria-label="Social Links">
+            <a href="https://github.com/STEVONOID" class="social-tile card" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <span class="app-badge">↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/stevonoid-undefined-83971b454" class="social-tile card" target="_blank" rel="noopener noreferrer">
+              <span>LinkedIn</span>
+              <span class="app-badge">↗</span>
+            </a>
+            <a href="https://open.spotify.com/user/31qrnw6i3tkdtrxnnqkrskj7iuze" class="social-tile card" target="_blank" rel="noopener noreferrer">
+              <span>Spotify</span>
+              <span class="app-badge">↗</span>
+            </a>
+            <a href="https://www.youtube.com/@Stevonoid" class="social-tile card" target="_blank" rel="noopener noreferrer">
+              <span>YouTube</span>
+              <span class="app-badge">↗</span>
+            </a>
+            <a href="https://discord.com/users/1315837723021414400" class="social-tile card" target="_blank" rel="noopener noreferrer">
+              <span>Discord</span>
+              <span class="app-badge">↗</span>
+            </a>
+          </div>
+
+          <div class="two-col-grid contact-meta-grid">
+            <div class="card">
+              <span class="mono-label">Open To</span>
+              <h3>Collaborations &amp; Builds</h3>
+              <p class="muted-copy">Websites, desktop tools, game prototypes, and AI chatbot workflows.</p>
+            </div>
+            <div class="card">
+              <span class="mono-label">Timezone</span>
+              <h3>India · IST (UTC+5:30)</h3>
+              <p class="muted-copy">stevonoid08448@gmail.com</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Games Modal -->
+  <div class="games-modal" id="gamesModal" role="dialog" aria-modal="true" aria-labelledby="gamesModalTitle" hidden>
+    <div class="games-modal-card card">
+      <div class="games-modal-head">
+        <div>
+          <span class="mono-label">Arcade</span>
+          <h2 id="gamesModalTitle">Games</h2>
+        </div>
+        <button type="button" class="games-close-btn" id="gamesCloseBtn" aria-label="Close Games">×</button>
+      </div>
+      <p class="games-modal-sub">
+        Interactive web &amp; desktop games by Stevonoid.
+      </p>
+      <div class="games-list">
+        <div class="game-slot">
+          <span class="mono-label">01 / Coming Soon</span>
+          <h3>Game Slot 01</h3>
+          <p>Ready to link your first game build.</p>
+        </div>
+        <div class="game-slot">
+          <span class="mono-label">02 / Coming Soon</span>
+          <h3>Game Slot 02</h3>
+          <p>Ready to link your second game build.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Windows-Style Context Menu for Applications & Websites -->
+  <div class="win-context-menu" id="winContextMenu" role="menu" hidden></div>
+
+  <audio id="bgMusic" src="bg-music.mp3" loop preload="auto"></audio>
+  <canvas id="cursorStarCanvas" class="cursor-star-canvas" aria-hidden="true"></canvas>
+  <script src="three.min.js"></script>
+  <script src="star-data-matrix.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
